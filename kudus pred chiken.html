@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kudus Fried Chicken — Ayam Geprek &amp; Penyet Khas Kudus</title>
+<meta name="description" content="Kudus Fried Chicken: ayam geprek, penyet, paket hemat, camilan, dan minuman. Jl. Masjid No.19, Demaan, Kota Kudus. Telepon (0291) 440061.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+  /* ===== Design tokens =====
+     --black      #111110  primary background (rich, not pure black)
+     --black-2    #1c1b19  card/surface on black
+     --white      #FFFFFF  pure white (chips, cards)
+     --paper      #F7F4EE  warm off-white section background
+     --orange     #FF6A13  primary accent (fried-chicken orange)
+     --orange-dp  #C2410C  deep accent / hover / borders
+     --ink        #201F1C  body text on light bg
+     --ink-soft   #6E6A62  muted text on light bg
+  */
+  :root{
+    --black:#111110;
+    --black-2:#1c1b19;
+    --white:#ffffff;
+    --paper:#f7f4ee;
+    --orange:#ff6a13;
+    --orange-dp:#c2410c;
+    --ink:#201f1c;
+    --ink-soft:#6e6a62;
+    --display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+    --body: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  img,svg{display:block; max-width:100%;}
+  a{color:inherit; text-decoration:none;}
+  ul{list-style:none;}
+  .container{width:100%; max-width:1120px; margin:0 auto; padding:0 24px;}
+  section{scroll-margin-top:76px;}
+  .eyebrow{
+    font-family:var(--body); font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+    font-size:.75rem; color:var(--orange);
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:8px;
+    padding:14px 26px; border-radius:999px; font-weight:700; font-size:.95rem;
+    border:2px solid transparent; cursor:pointer; transition:transform .15s ease, background .2s ease, color .2s ease, border-color .2s ease;
+    white-space:nowrap;
+  }
+  .btn:active{transform:scale(.97);}
+  .btn-primary{background:var(--orange); color:var(--black);}
+  .btn-primary:hover{background:#ff7f33;}
+  .btn-outline{background:transparent; color:var(--white); border-color:rgba(255,255,255,.35);}
+  .btn-outline:hover{border-color:var(--orange); color:var(--orange);}
+  .btn-dark{background:var(--black); color:var(--white);}
+  .btn-dark:hover{background:var(--orange-dp);}
+
+  /* ===== Header ===== */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(17,17,16,.92); backdrop-filter:blur(8px);
+    border-bottom:1px solid rgba(255,255,255,.08);
+  }
+  .header-inner{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{display:flex; align-items:center; gap:10px; font-family:var(--display); color:var(--white); font-size:1.05rem; letter-spacing:.02em;}
+  .logo .dot{width:10px; height:10px; background:var(--orange); border-radius:2px; transform:rotate(45deg); flex:none;}
+  .nav-links{display:flex; align-items:center; gap:32px;}
+  .nav-links a{color:rgba(255,255,255,.82); font-weight:600; font-size:.92rem; transition:color .15s ease;}
+  .nav-links a:hover{color:var(--orange);}
+  .header-actions{display:flex; align-items:center; gap:12px;}
+  .nav-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;}
+  .nav-toggle span{width:22px; height:2px; background:var(--white); display:block;}
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative; background:var(--black); color:var(--white);
+    padding:64px 0 96px;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; inset:0;
+    background:
+      radial-gradient(600px 300px at 88% -10%, rgba(255,106,19,.25), transparent 70%),
+      radial-gradient(500px 260px at -10% 110%, rgba(255,106,19,.12), transparent 70%);
+    pointer-events:none;
+  }
+  .hero-inner{position:relative; display:grid; gap:36px; max-width:760px;}
+  .hero h1{
+    font-family:var(--display); font-weight:400; text-transform:uppercase;
+    font-size:clamp(2.4rem, 6.5vw, 4.4rem); line-height:1.02; letter-spacing:.01em;
+    margin-top:14px;
+  }
+  .hero h1 span{color:var(--orange);}
+  .hero p.lead{
+    font-size:1.05rem; line-height:1.65; color:rgba(255,255,255,.78); max-width:560px; margin-top:6px;
+  }
+  .hero-cta{display:flex; flex-wrap:wrap; gap:14px; margin-top:8px;}
+  .hero-chips{display:flex; flex-wrap:wrap; gap:12px; margin-top:18px;}
+  .hchip{
+    display:flex; align-items:center; gap:8px;
+    background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.14);
+    padding:10px 16px; border-radius:999px; font-size:.85rem; color:rgba(255,255,255,.85);
+  }
+  .hchip svg{width:16px; height:16px; flex:none; color:var(--orange);}
+
+  /* zigzag "smash" divider — signature element */
+  .zigzag{
+    position:absolute; left:0; right:0; bottom:-1px; height:26px;
+    background:
+      linear-gradient(-45deg, var(--paper) 13px, transparent 0) 0 13px,
+      linear-gradient(45deg, var(--paper) 13px, transparent 0) 0 13px;
+    background-repeat:repeat-x; background-size:26px 26px;
+  }
+  .zigzag::before{
+    content:""; position:absolute; left:0; right:0; top:-4px; height:4px; background:var(--orange);
+  }
+  .zigzag.inverse{
+    background:
+      linear-gradient(-45deg, var(--black) 13px, transparent 0) 0 13px,
+      linear-gradient(45deg, var(--black) 13px, transparent 0) 0 13px;
+    background-repeat:repeat-x; background-size:26px 26px;
+  }
+  .zigzag.inverse::before{background:var(--orange);}
+
+  /* ===== Quick facts strip ===== */
+  .quickfacts{background:var(--paper); padding:56px 0 8px;}
+  .qf-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:20px;}
+  .qf-card{
+    background:var(--white); border:1px solid rgba(32,31,28,.08); border-radius:16px;
+    padding:24px; display:flex; gap:16px; align-items:flex-start;
+  }
+  .qf-icon{
+    width:42px; height:42px; border-radius:10px; background:var(--black); color:var(--orange);
+    display:flex; align-items:center; justify-content:center; flex:none;
+  }
+  .qf-icon svg{width:20px; height:20px;}
+  .qf-card h3{font-size:.78rem; text-transform:uppercase; letter-spacing:.1em; color:var(--ink-soft); font-weight:700; margin-bottom:4px;}
+  .qf-card p{font-weight:700; font-size:1rem; line-height:1.4;}
+  .qf-card a{color:var(--orange-dp);}
+
+  /* ===== Section heading pattern ===== */
+  .section-head{max-width:640px; margin-bottom:40px;}
+  .section-head h2{
+    font-family:var(--display); text-transform:uppercase; font-weight:400;
+    font-size:clamp(1.9rem, 4vw, 2.6rem); margin-top:10px; letter-spacing:.01em;
+  }
+  .section-head p{color:var(--ink-soft); margin-top:12px; font-size:1rem; line-height:1.6;}
+  .light .eyebrow{color:var(--orange-dp);}
+
+  /* ===== Menu ===== */
+  .menu{background:var(--paper); padding:88px 0 96px;}
+  .chips{display:flex; flex-wrap:wrap; gap:10px; margin-bottom:36px;}
+  .chip{
+    padding:10px 18px; border-radius:999px; background:var(--white); border:1.5px solid rgba(32,31,28,.12);
+    font-weight:700; font-size:.86rem; color:var(--ink); cursor:pointer; transition:all .15s ease;
+  }
+  .chip:hover{border-color:var(--orange);}
+  .chip.active{background:var(--black); color:var(--white); border-color:var(--black);}
+  .chip.active::before{content:"● "; color:var(--orange);}
+
+  .menu-panel{display:none;}
+  .menu-panel.active{display:block; animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .panel-head{display:flex; align-items:baseline; justify-content:space-between; gap:16px; margin-bottom:18px; flex-wrap:wrap;}
+  .panel-head h3{font-family:var(--display); font-weight:400; text-transform:uppercase; font-size:1.4rem;}
+  .panel-count{font-size:.82rem; color:var(--ink-soft); font-weight:600;}
+
+  .item-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:1px;
+    background:rgba(32,31,28,.1); border:1px solid rgba(32,31,28,.1); border-radius:16px; overflow:hidden;
+  }
+  .item-row{
+    background:var(--white); padding:18px 20px; display:flex; align-items:center; gap:14px;
+    font-weight:600; font-size:.96rem;
+  }
+  .item-row .diamond{
+    width:8px; height:8px; background:var(--orange); flex:none; transform:rotate(45deg);
+  }
+  .menu-note{
+    margin-top:28px; padding:18px 20px; border-radius:14px; background:var(--black); color:rgba(255,255,255,.85);
+    font-size:.9rem; display:flex; gap:12px; align-items:flex-start;
+  }
+  .menu-note svg{width:20px; height:20px; color:var(--orange); flex:none; margin-top:1px;}
+  .menu-note a{color:var(--orange); font-weight:700;}
+
+  /* ===== Lokasi ===== */
+  .lokasi{position:relative; background:var(--black); color:var(--white); padding:96px 0 88px;}
+  .lokasi-grid{display:grid; grid-template-columns:1.05fr 1fr; gap:44px; align-items:stretch;}
+  .lokasi-card{
+    background:var(--black-2); border:1px solid rgba(255,255,255,.08); border-radius:20px; padding:32px;
+    display:flex; flex-direction:column; gap:22px;
+  }
+  .loc-row{display:flex; gap:14px; align-items:flex-start;}
+  .loc-row .qf-icon{background:var(--orange); color:var(--black);}
+  .loc-row h4{font-size:.75rem; text-transform:uppercase; letter-spacing:.1em; color:rgba(255,255,255,.55); font-weight:700; margin-bottom:6px;}
+  .loc-row p{font-weight:600; line-height:1.55; font-size:1rem;}
+  .loc-row a{color:var(--orange);}
+  .map-wrap{border-radius:20px; overflow:hidden; border:1px solid rgba(255,255,255,.08); min-height:320px;}
+  .map-wrap iframe{width:100%; height:100%; min-height:320px; border:0; filter:grayscale(.15) contrast(1.05);}
+
+  /* ===== Footer ===== */
+  footer{background:var(--black); color:rgba(255,255,255,.7); border-top:1px solid rgba(255,255,255,.08); padding:48px 0 28px;}
+  .footer-inner{display:flex; flex-wrap:wrap; justify-content:space-between; gap:28px; align-items:flex-start;}
+  .footer-brand .logo{margin-bottom:10px;}
+  .footer-brand p{font-size:.88rem; color:rgba(255,255,255,.5); max-width:320px; line-height:1.6;}
+  .footer-contact{display:flex; flex-direction:column; gap:8px; font-size:.92rem;}
+  .footer-contact a{font-weight:700; color:var(--white);}
+  .footer-contact a:hover{color:var(--orange);}
+  .footer-bottom{
+    margin-top:36px; padding-top:20px; border-top:1px solid rgba(255,255,255,.08);
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:.8rem; color:rgba(255,255,255,.4);
+  }
+
+  /* ===== Responsive ===== */
+  @media (max-width:860px){
+    .qf-grid{grid-template-columns:1fr;}
+    .lokasi-grid{grid-template-columns:1fr;}
+    .item-grid{grid-template-columns:1fr;}
+  }
+  /* ===== Floating WhatsApp button ===== */
+  .wa-float{
+    position:fixed; right:22px; bottom:22px; z-index:60;
+    width:58px; height:58px; border-radius:50%;
+    background:var(--orange); color:var(--black);
+    display:flex; align-items:center; justify-content:center;
+    box-shadow:0 10px 28px rgba(255,106,19,.45), 0 2px 8px rgba(0,0,0,.25);
+    transition:transform .18s ease, background .18s ease;
+  }
+  .wa-float:hover{transform:translateY(-3px) scale(1.04); background:#ff7f33;}
+  .wa-float svg{width:28px; height:28px;}
+  .wa-tooltip{
+    position:absolute; right:70px; top:50%; transform:translateY(-50%);
+    background:var(--black); color:var(--white); padding:8px 14px; border-radius:10px;
+    font-size:.82rem; font-weight:700; white-space:nowrap;
+    opacity:0; pointer-events:none; transition:opacity .18s ease;
+  }
+  .wa-float:hover .wa-tooltip{opacity:1;}
+  @media (max-width:720px){
+    .wa-float{right:16px; bottom:16px; width:52px; height:52px;}
+    .wa-tooltip{display:none;}
+  }
+
+  @media (max-width:720px){
+    .nav-links{
+      position:absolute; top:72px; left:0; right:0; background:var(--black);
+      flex-direction:column; align-items:flex-start; gap:0; padding:8px 24px 18px;
+      border-bottom:1px solid rgba(255,255,255,.08);
+      display:none;
+    }
+    .nav-links.open{display:flex;}
+    .nav-links a{padding:12px 0; width:100%; border-bottom:1px solid rgba(255,255,255,.06);}
+    .nav-toggle{display:flex;}
+    .header-actions .btn-primary span.label{display:none;}
+    .header-actions .btn-primary{padding:12px;}
+    .hero{padding:44px 0 84px;}
+    .menu, .lokasi{padding-top:64px; padding-bottom:64px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="#top" class="logo"><span class="dot"></span>KUDUS FRIED CHICKEN</a>
+    <nav class="nav-links" id="navLinks">
+      <a href="#top">Beranda</a>
+      <a href="#menu">Menu</a>
+      <a href="#lokasi">Lokasi</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+62291440061" class="btn btn-primary">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="label">Telepon</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu navigasi">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Warung Ayam Khas Kudus</p>
+      <h1>Ayam geprek renyah, <span>sambal</span> bikin nagih</h1>
+      <p class="lead">Kudus Fried Chicken menyajikan ayam geprek, penyet, dan paket hemat dengan racikan sambal khas — dari paha ayam sampai steak, cocok untuk makan santai bareng keluarga maupun teman.</p>
+      <div class="hero-cta">
+        <a href="tel:+62291440061" class="btn btn-primary">Telepon Sekarang</a>
+        <a href="#menu" class="btn btn-outline">Lihat Menu</a>
+      </div>
+      <div class="hero-chips">
+        <div class="hchip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          Jl. Masjid No.19, Demaan, Kota Kudus
+        </div>
+        <div class="hchip">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          (0291) 440061
+        </div>
+      </div>
+    </div>
+    <div class="zigzag"></div>
+  </section>
+
+  <!-- QUICK FACTS -->
+  <section class="quickfacts">
+    <div class="container qf-grid">
+      <div class="qf-card">
+        <div class="qf-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <h3>Alamat</h3>
+          <p>Jl. Masjid No.19, Kudus, Demaan, Kec. Kota Kudus, Kabupaten Kudus, Jawa Tengah 59313</p>
+        </div>
+      </div>
+      <div class="qf-card">
+        <div class="qf-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div>
+          <h3>Telepon</h3>
+          <p><a href="tel:+62291440061">(0291) 440061</a></p>
+        </div>
+      </div>
+      <div class="qf-card">
+        <div class="qf-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2Z"/></svg>
+        </div>
+        <div>
+          <h3>Menu</h3>
+          <p>8 kategori — geprek, penyet, paket hemat, camilan &amp; minuman</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu" id="menu">
+    <div class="container">
+      <div class="section-head light">
+        <p class="eyebrow">Daftar Menu</p>
+        <h2>Semua Favorit, Satu Tempat</h2>
+        <p>Dari nasi penyet, aneka geprek dengan pilihan sambal, paket hemat, sampai camilan dan minuman segar.</p>
+      </div>
+
+      <div class="chips" id="chipRow">
+        <button class="chip active" data-target="geprek">Geprek</button>
+        <button class="chip" data-target="penyet">Penyet</button>
+        <button class="chip" data-target="tanpa-nasi">Tanpa Nasi</button>
+        <button class="chip" data-target="paket">Paket Hemat</button>
+        <button class="chip" data-target="saos">Ayam &amp; Saos</button>
+        <button class="chip" data-target="spesial">Menu Spesial</button>
+        <button class="chip" data-target="camilan">Camilan</button>
+        <button class="chip" data-target="minuman">Minuman</button>
+      </div>
+
+      <div class="menu-panel active" data-panel="geprek">
+        <div class="panel-head"><h3>Geprek</h3><span class="panel-count">7 menu</span></div>
+        <div class="item-grid">
+          <div class="item-row"><span class="diamond"></span>Gepuk Remek Sambal Terasi + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Ori + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Sambal Matah + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Sambal Lombok Ijo + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Sambal Korek + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Panggang + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Mozzarella + Nasi</div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="penyet">
+        <div class="panel-head"><h3>Penyet</h3><span class="panel-count">5 menu</span></div>
+        <div class="item-grid">
+          <div class="item-row"><span class="diamond"></span>Sego + Dadar + Sambel + Teh</div>
+          <div class="item-row"><span class="diamond"></span>Sego + Dadar + Sambel</div>
+          <div class="item-row"><span class="diamond"></span>3T (Tahu + Tempe + Telur) + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>2T (Tahu/Tempe/Telur) + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Sambal + Lalapan</div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="tanpa-nasi">
+        <div class="panel-head"><h3>Tanpa Nasi</h3><span class="panel-count">9 menu</span></div>
+        <div class="item-grid">
+          <div class="item-row"><span class="diamond"></span>Ukep (Tanpa Nasi)</div>
+          <div class="item-row"><span class="diamond"></span>Gepuk Remek (Tanpa Nasi)</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Ori (Tanpa Nasi)</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Sambal Matah (Tanpa Nasi)</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Sambal Lombok Ijo (Tanpa Nasi)</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Sambal Korek (Tanpa Nasi)</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Panggang (Tanpa Nasi)</div>
+          <div class="item-row"><span class="diamond"></span>Geprek Mozzarella (Tanpa Nasi)</div>
+          <div class="item-row"><span class="diamond"></span>Gepuk Keju Parut (Tanpa Nasi)</div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="paket">
+        <div class="panel-head"><h3>Paket Hemat</h3><span class="panel-count">9 menu</span></div>
+        <div class="item-grid">
+          <div class="item-row"><span class="diamond"></span>Paket 1 (Paha)</div>
+          <div class="item-row"><span class="diamond"></span>Paket 2 (Selain Paha)</div>
+          <div class="item-row"><span class="diamond"></span>Paket 3 (Burger)</div>
+          <div class="item-row"><span class="diamond"></span>Paket 4 (Ukep Uleg)</div>
+          <div class="item-row"><span class="diamond"></span>Paket 5 (Spagetti)</div>
+          <div class="item-row"><span class="diamond"></span>Paket 6 (Steak)</div>
+          <div class="item-row"><span class="diamond"></span>Paket 1 (Paha) Bungkus</div>
+          <div class="item-row"><span class="diamond"></span>Paket 2 (Selain Paha) Bungkus</div>
+          <div class="item-row"><span class="diamond"></span>Paket 6 (Steak) Bungkus</div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="saos">
+        <div class="panel-head"><h3>Ayam &amp; Varian Saos</h3><span class="panel-count">8 menu</span></div>
+        <div class="item-grid">
+          <div class="item-row"><span class="diamond"></span>Ayam Paha Bawah</div>
+          <div class="item-row"><span class="diamond"></span>Ayam Selain Paha</div>
+          <div class="item-row"><span class="diamond"></span>Nasi Putih</div>
+          <div class="item-row"><span class="diamond"></span>Chicken Hot BBQ + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Chicken Cheese + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Chicken Pineapple + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Chicken Mozzarella + Nasi</div>
+          <div class="item-row"><span class="diamond"></span>Chicken Keju Parut + Nasi</div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="spesial">
+        <div class="panel-head"><h3>Menu Spesial</h3><span class="panel-count">7 menu</span></div>
+        <div class="item-grid">
+          <div class="item-row"><span class="diamond"></span>Cwie Mie Biasa</div>
+          <div class="item-row"><span class="diamond"></span>Cwie Mie Spesial</div>
+          <div class="item-row"><span class="diamond"></span>Mie Level</div>
+          <div class="item-row"><span class="diamond"></span>Mie Level + Topping</div>
+          <div class="item-row"><span class="diamond"></span>Nasi Goreng</div>
+          <div class="item-row"><span class="diamond"></span>Nasi Goreng + Topping</div>
+          <div class="item-row"><span class="diamond"></span>Sup Iga + Nasi</div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="camilan">
+        <div class="panel-head"><h3>Camilan</h3><span class="panel-count">8 menu</span></div>
+        <div class="item-grid">
+          <div class="item-row"><span class="diamond"></span>French Fries</div>
+          <div class="item-row"><span class="diamond"></span>Sosis Bakar</div>
+          <div class="item-row"><span class="diamond"></span>Dimsum</div>
+          <div class="item-row"><span class="diamond"></span>Dimsum Paket</div>
+          <div class="item-row"><span class="diamond"></span>Onion Ring</div>
+          <div class="item-row"><span class="diamond"></span>Makaroni</div>
+          <div class="item-row"><span class="diamond"></span>Makaroni Bumbu</div>
+          <div class="item-row"><span class="diamond"></span>Kremes</div>
+        </div>
+      </div>
+
+      <div class="menu-panel" data-panel="minuman">
+        <div class="panel-head"><h3>Minuman</h3><span class="panel-count">8 menu</span></div>
+        <div class="item-grid">
+          <div class="item-row"><span class="diamond"></span>Teh / Es Teh</div>
+          <div class="item-row"><span class="diamond"></span>Jeruk Hangat / Es</div>
+          <div class="item-row"><span class="diamond"></span>Lemon Tea</div>
+          <div class="item-row"><span class="diamond"></span>Lychee Tea</div>
+          <div class="item-row"><span class="diamond"></span>Choco Tea</div>
+          <div class="item-row"><span class="diamond"></span>Yakult Tea</div>
+          <div class="item-row"><span class="diamond"></span>Milo Hangat / Es</div>
+          <div class="item-row"><span class="diamond"></span>Milo Lava</div>
+        </div>
+      </div>
+
+      <div class="menu-note">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <span>Harga dapat berubah sewaktu-waktu. Hubungi kami di <a href="tel:+62291440061">(0291) 440061</a> untuk info harga terbaru dan pemesanan.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- LOKASI -->
+  <section class="lokasi" id="lokasi">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Kunjungi Kami</p>
+        <h2>Lokasi Kudus Fried Chicken</h2>
+        <p style="color:rgba(255,255,255,.65)">Berada di Demaan, tak jauh dari pusat Kota Kudus — mudah dijangkau untuk makan di tempat atau dibawa pulang.</p>
+      </div>
+      <div class="lokasi-grid">
+        <div class="lokasi-card">
+          <div class="loc-row">
+            <div class="qf-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <h4>Alamat Lengkap</h4>
+              <p>Jl. Masjid No.19, Kudus, Demaan, Kec. Kota Kudus, Kabupaten Kudus, Jawa Tengah 59313</p>
+            </div>
+          </div>
+          <div class="loc-row">
+            <div class="qf-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <div>
+              <h4>Telepon</h4>
+              <p><a href="tel:+62291440061">(0291) 440061</a></p>
+            </div>
+          </div>
+          <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:4px;">
+            <a class="btn btn-primary" href="https://www.google.com/maps/search/?api=1&query=Jl.+Masjid+No.19,+Kudus,+Demaan,+Kec.+Kota+Kudus,+Kabupaten+Kudus,+Jawa+Tengah+59313" target="_blank" rel="noopener">Buka di Google Maps</a>
+            <a class="btn btn-outline" href="tel:+62291440061">Telepon Sekarang</a>
+          </div>
+        </div>
+        <div class="map-wrap">
+          <iframe
+            src="https://www.google.com/maps?q=Jl.+Masjid+No.19,+Kudus,+Demaan,+Kec.+Kota+Kudus,+Kabupaten+Kudus,+Jawa+Tengah+59313&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+            title="Peta lokasi Kudus Fried Chicken"></iframe>
+        </div>
+      </div>
+    </div>
+    <div class="zigzag inverse" style="top:-1px; bottom:auto;"></div>
+  </section>
+</main>
+
+<footer id="kontak">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#top" class="logo"><span class="dot"></span>KUDUS FRIED CHICKEN</a>
+      <p>Ayam geprek, penyet, dan paket hemat dengan racikan sambal khas Kudus.</p>
+    </div>
+    <div class="footer-contact">
+      <span style="color:rgba(255,255,255,.5); font-size:.8rem; text-transform:uppercase; letter-spacing:.08em;">Kontak</span>
+      <a href="tel:+62291440061">(0291) 440061</a>
+      <span style="max-width:280px; color:rgba(255,255,255,.6); font-weight:500;">Jl. Masjid No.19, Demaan, Kec. Kota Kudus, Kabupaten Kudus, Jawa Tengah 59313</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 Kudus Fried Chicken</span>
+    <span>Dibuat dengan ❤ untuk pecinta ayam geprek</span>
+  </div>
+</footer>
+
+<a class="wa-float" href="https://wa.me/6281235816187?text=Halo%20Kudus%20Fried%20Chicken%2C%20saya%20ingin%20bertanya%20tentang%20menu" target="_blank" rel="noopener" aria-label="Chat via WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12.004 2C6.486 2 2.01 6.476 2.01 11.995c0 1.99.582 3.845 1.583 5.404L2 22l4.735-1.556a9.937 9.937 0 0 0 5.27 1.505h.004c5.518 0 9.995-4.476 9.995-9.995C22 6.475 17.522 2 12.004 2zm0 18.163a8.14 8.14 0 0 1-4.152-1.137l-.298-.177-3.106 1.02.978-3.107-.194-.312a8.156 8.156 0 0 1-1.253-4.36c0-4.51 3.67-8.18 8.18-8.18 4.51 0 8.181 3.67 8.181 8.18 0 4.51-3.671 8.081-8.336 8.081z"/></svg>
+  <span class="wa-tooltip">Chat via WhatsApp</span>
+</a>
+
+<script>
+  // Mobile nav toggle
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // Menu category filter
+  const chips = document.querySelectorAll('.chip');
+  const panels = document.querySelectorAll('.menu-panel');
+  chips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      chips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      const target = chip.dataset.target;
+      panels.forEach(p => p.classList.toggle('active', p.dataset.panel === target));
+    });
+  });
+</script>
+</body>
+</html>
